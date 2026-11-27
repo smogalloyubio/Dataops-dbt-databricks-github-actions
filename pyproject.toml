@@ -1,0 +1,23 @@
+[project]
+name = "dataops-dbt-databricks-github-actions"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Rukevwe Ubioworo", email = "smogalloyubio@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "databricks-sql-connector>=4.9.0",
+    "dbt-core>=1.12.7",
+    "dbt-databricks>=1.13.1",
+    "pandas>=3.1.1",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+dataops-dbt-databricks-github-actions = "dataops_dbt_databricks_github_actions:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

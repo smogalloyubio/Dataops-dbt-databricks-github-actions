@@ -1,0 +1,9 @@
+product_id,product_name,product_category,unit_price_usd,updated_at
+P101,Mechanical Keyboard,Electronics,129.00,2024-01-01 00:00:00
+P102,USB-C Dock,Electronics,89.50,2024-01-01 00:00:00
+P103,Ergonomic Mouse,Electronics,59.00,2024-01-01 00:00:00
+P104,Insulated Steel Bottle,Home & Kitchen,28.00,2024-01-01 00:00:00
+P105,Pour-Over Coffee Kettle,Home & Kitchen,74.00,2024-01-01 00:00:00
+P106,Merino Travel Hoodie,Apparel,95.00,2024-01-01 00:00:00
+P107,Commuter Laptop Backpack,Apparel,110.00,2024-01-01 00:00:00
+P108,Desk Mat XL,Office,34.00,2024-01-01 00:00:00

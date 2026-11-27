@@ -1,0 +1,7 @@
+location_id,city,region,country,region_zone,updated_at
+L01,Budapest,Central Hungary,Hungary,EU,2024-01-01 00:00:00
+L02,London,Greater London,UK,EUROPE,2024-01-01 00:00:00
+L03,Berlin,Berlin,Germany,EU,2024-01-01 00:00:00
+L04,Amsterdam,North Holland,Netherlands,EU,2024-01-01 00:00:00
+L05,Toronto,Ontario,Canada,NORTH_AMERICA,2024-01-01 00:00:00
+L06,Austin,Texas,USA,NORTH_AMERICA,2024-01-01 00:00:00
