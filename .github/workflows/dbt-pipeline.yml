@@ -1,18 +1,17 @@
-name: dbt Databricks pipeline automation
+name: dbt Databricks Production Deployment
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
   workflow_dispatch:
 
-env:
-  DATABRICKS_PROD_HOSTS: ${{ secrets.DATABRICKS_PROD_HOSTS }}
-  DATABRICKS_PROD_HTTP_PATHS: ${{ secrets.DATABRICKS_PROD_HTTP_PATHS }}
-  DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
-
 jobs:
-  dbt_setup_and_test:
+  ci_validate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -34,6 +33,10 @@ jobs:
           dbt deps
 
       - name: Create profiles.yml
+        env:
+          DATABRICKS_DEV_HOST: ${{ secrets.DATABRICKS_DEV_HOST }}
+          DATABRICKS_DEV_HTTP_PATH: ${{ secrets.DATABRICKS_DEV_HTTP_PATH }}
+          DATABRICKS_DEV_TOKEN: ${{ secrets.DATABRICKS_DEV_TOKEN }}
         run: |
           cat << 'EOF' > profiles.yml
           ubioworo:
@@ -43,22 +46,21 @@ jobs:
                 type: databricks
                 catalog: dbt_com_dev
                 schema: source
-                host: "{{ env_var('DATABRICKS_PROD_HOSTS') }}"
-                http_path: "{{ env_var('DATABRICKS_PROD_HTTP_PATHS') }}"
-                token: "{{ env_var('DATABRICKS_PROD_TOKEN') }}"
+                host: "{{ env_var('DATABRICKS_DEV_HOST') }}"
+                http_path: "{{ env_var('DATABRICKS_DEV_HTTP_PATH') }}"
+                token: "{{ env_var('DATABRICKS_DEV_TOKEN') }}"
                 threads: 2
           EOF
-          ls -la profiles.yml
 
-      - name: Debug and test dbt project
+      - name: Validate and build in dev
         run: |
-          dbt debug --profiles-dir .
-          dbt test --profiles-dir .
+          dbt debug --target dev --profiles-dir .
+          dbt build --target dev --profiles-dir .
 
-  dbt_build:
+  deploy_prod:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    needs:
-      - dbt_setup_and_test
+    environment: prod
     defaults:
       run:
         working-directory: ubioworo
@@ -78,22 +80,31 @@ jobs:
           pip install dbt-databricks
           dbt deps
 
-      - name: Create profiles.yml
+      - name: Create profiles.yml for prod
+        env:
+          DATABRICKS_PROD_HOSTS: ${{ secrets.DATABRICKS_PROD_HOSTS }}
+          DATABRICKS_PROD_HTTP_PATHS: ${{ secrets.DATABRICKS_PROD_HTTP_PATHS }}
+          DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
         run: |
           cat << 'EOF' > profiles.yml
           ubioworo:
-            target: dev
+            target: prod
             outputs:
-              dev:
+              prod:
                 type: databricks
-                catalog: dbt_com_dev
+                catalog: dbt_com_prod
                 schema: source
                 host: "{{ env_var('DATABRICKS_PROD_HOSTS') }}"
                 http_path: "{{ env_var('DATABRICKS_PROD_HTTP_PATHS') }}"
                 token: "{{ env_var('DATABRICKS_PROD_TOKEN') }}"
-                threads: 2
+                threads: 4
           EOF
 
-      - name: Run dbt build
+      - name: Build and test production models
+        env:
+          DATABRICKS_PROD_HOSTS: ${{ secrets.DATABRICKS_PROD_HOSTS }}
+          DATABRICKS_PROD_HTTP_PATHS: ${{ secrets.DATABRICKS_PROD_HTTP_PATHS }}
+          DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
         run: |
-          dbt build --profiles-dir .
+          dbt debug --target prod --profiles-dir .
+          dbt build --target prod --profiles-dir .
