@@ -32,12 +32,12 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   ubioworo:
     bronze:
-      +materialized: table 
-      +schema: table 
+      +materialized: table
+      +schema: bronze 
     silver:
        +materialized: table 
-       +schema: table 
+       +schema: silver 
     gold:
         +materialized: table 
-        +schema: table 
+        +schema: gold
       

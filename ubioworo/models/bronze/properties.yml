@@ -1,0 +1,149 @@
+version: 2
+
+models:
+  - name: bronze_dim_customers
+    description: Bronze customer dimension records with split first and last names.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_email
+        data_tests:
+          - not_null
+      - name: first_name
+        data_tests:
+          - not_null
+          - unique
+      - name: last_name
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Gold', 'Silver', 'Bronze', 'Platinum']
+
+  - name: bronze_dim_products
+    description: Bronze product catalog records.
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+      - name: unit_price_usd
+        data_tests:
+          - not_null
+          - positive_value
+          - between_values:
+              min_value: 1
+              max_value: 150
+      - name: product_name
+        data_tests:
+          - not_null
+      - name: product_category
+        data_tests:
+          - not_null
+
+  - name: bronze_dim_locations
+    description: Bronze geographic location records.
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+          - unique
+      - name: city
+        data_tests:
+          - not_null
+      - name: country
+        data_tests:
+          - not_null
+      - name: region_zone
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Eu', 'North_america', 'Europe']
+
+  - name: bronze_dim_date
+    description: Bronze calendar date dimension records.
+    columns:
+      - name: date_id
+        data_tests:
+          - not_null
+          - unique
+      - name: order_date
+        data_tests:
+          - not_null
+          - unique
+      - name: quarter_label
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - first_quarter
+                - second_quarter
+                - third_quarter
+                - fourth_quarter
+
+  - name: bronze_dim_orders
+    description: Bronze order line-item transactions.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: order_line_num
+        data_tests:
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_dim_customers')
+              field: customer_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_dim_products')
+              field: product_id
+      - name: location_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_dim_locations')
+              field: location_id
+      - name: order_date
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_dim_date')
+              field: order_date
+      - name: quantity
+        data_tests:
+          - positive_value
+          - not_null
+          - between_values:
+              min_value: 1
+              max_value: 5
+      - name: unit_price_usd
+        data_tests:
+          - positive_value
+          - not_null
+          - between_values:
+              min_value: 4
+              max_value: 150
+      - name: discount_pct
+        data_tests:
+          - not_null
+          - non_negative
+          - between_values:
+              min_value: 0
+              max_value: 15
+      - name: net_amount_usd
+        data_tests:
+          - not_null
+          - product_equals:
+              factor_a: quantity
+              factor_b: unit_price_usd
+              tolerance: 0.01

@@ -1,0 +1,9 @@
+{% test between_values(model, column_name, min_value, max_value) %}
+
+select
+    {{ column_name }} as invalid_value
+from {{ model }}
+where {{ column_name }} < {{ min_value }}
+   or {{ column_name }} > {{ max_value }}
+
+{% endtest %}
