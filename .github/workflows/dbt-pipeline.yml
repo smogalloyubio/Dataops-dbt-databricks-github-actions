@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ubioworos
+        working-directory: ubioworo
 
     steps:
       - name: Checkout repository
