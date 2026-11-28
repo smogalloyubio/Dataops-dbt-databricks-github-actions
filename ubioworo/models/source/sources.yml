@@ -1,8 +1,8 @@
 version: 2
 
 sources:
-  - name: source
-    database: dbt_com_dev
+  - name: source 
+    database: "{{target.catalog}}"
     schema: source
     tables:
       - name: raw_orders
