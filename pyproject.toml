@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Rukevwe Ubioworo", email = "smogalloyubio@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "databricks-sql-connector>=4.9.0",
     "dbt-core>=1.12.7",

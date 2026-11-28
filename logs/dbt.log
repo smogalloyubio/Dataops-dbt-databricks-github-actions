@@ -1,0 +1,166 @@
+[0m23:27:05.379702 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7189515e4bc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71894f75e630>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71894ec8f440>]}
+
+
+============================== 23:27:05.423544 | efbe344b-6ebf-47b8-9c77-ded227f36569 ==============================
+[0m23:27:05.423544 [info ] [MainThread]: Running with dbt=1.12.7
+[0m23:27:05.424216 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '/home/codespace/.dbt', 'log_path': 'logs', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'hints_enabled': 'True', 'quiet': 'False', 'target_path': 'None', 'log_format': 'default', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'partial_parse': 'True', 'write_json': 'True', 'empty': 'None', 'static_parser': 'True', 'warn_error': 'None', 'version_check': 'True', 'use_experimental_parser': 'False', 'debug': 'False', 'use_colors': 'True', 'no_print': 'None', 'invocation_command': 'dbt init', 'introspect': 'True', 'indirect_selection': 'eager', 'printer_width': '80', 'maximum_seed_size_mib': '1', 'cache_selected_only': 'False', 'fail_fast': 'False'}
+[0m23:27:05.483945 [info ] [MainThread]: Creating dbt configuration folder at /home/codespace/.dbt
+[0m23:27:34.527499 [debug] [MainThread]: Starter project path: /workspaces/Dataops-dbt-databricks-github-actions/.venv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m23:27:34.532853 [info ] [MainThread]: Setting up your profile.
+[0m23:27:47.059410 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m23:27:47.060056 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m23:27:47.060575 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m23:39:56.304494 [info ] [MainThread]: Profile ubioworo written to /home/codespace/.dbt/profiles.yml using target's profile_template.yml and your supplied values.
+[0m23:39:56.321022 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m23:39:56.321867 [info ] [MainThread]: dbt version: 1.12.7
+[0m23:39:56.322456 [info ] [MainThread]: python version: 3.12.16
+[0m23:39:56.322868 [info ] [MainThread]: python path: /workspaces/Dataops-dbt-databricks-github-actions/.venv/bin/python
+[0m23:39:56.323267 [info ] [MainThread]: os info: Linux-6.8.0-1070-azure-x86_64-with-glibc2.39
+[0m23:39:56.373540 [info ] [MainThread]: Using profiles dir at /home/codespace/.dbt
+[0m23:39:56.374122 [info ] [MainThread]: Using profiles.yml file at /home/codespace/.dbt/profiles.yml
+[0m23:39:56.374649 [info ] [MainThread]: Using dbt_project.yml file at /workspaces/Dataops-dbt-databricks-github-actions/ubioworo/dbt_project.yml
+[0m23:39:56.375105 [info ] [MainThread]: adapter type: databricks
+[0m23:39:56.375617 [info ] [MainThread]: adapter version: 1.13.1
+[0m23:39:56.491649 [info ] [MainThread]: Configuration:
+[0m23:39:56.492447 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m23:39:56.492970 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m23:39:56.493570 [info ] [MainThread]: Required dependencies:
+[0m23:39:56.494108 [debug] [MainThread]: Executing "git --help"
+[0m23:39:56.497052 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m23:39:56.497749 [debug] [MainThread]: STDERR: "b''"
+[0m23:39:56.499548 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m23:39:56.502782 [info ] [MainThread]: Connection:
+[0m23:39:56.505326 [info ] [MainThread]:   host: dbc-f96a0d3b-b3da.cloud.databricks.com
+[0m23:39:56.506305 [info ] [MainThread]:   http_path: /sql/1.0/warehouses/69db104cdd201cc8
+[0m23:39:56.508698 [info ] [MainThread]:   catalog: dbt_com_dev
+[0m23:39:56.509422 [info ] [MainThread]:   schema: source 
+[0m23:39:56.510326 [info ] [MainThread]: Registered adapter: databricks=1.13.1
+[0m23:39:56.723946 [debug] [MainThread]: Databricks adapter: DatabricksDBTConnection(session-id=None, name=debug) - Creating connection
+[0m23:39:56.724522 [debug] [MainThread]: Acquiring new databricks connection 'debug'
+[0m23:39:57.241027 [info ] [MainThread]: Databricks adapter:   SPOG host (host_type='workspace'): no
+[0m23:39:57.242009 [info ] [MainThread]: Databricks adapter:   workspace_id (from ?o= in http_path): None
+[0m23:39:57.242864 [info ] [MainThread]: Databricks adapter:   databricks-sql-connector version: 4.9.0 (supported)
+[0m23:39:57.243407 [info ] [MainThread]: Databricks adapter:   databricks-sdk version: 0.157.0 (supported)
+[0m23:39:57.243864 [debug] [MainThread]: Using databricks connection "debug"
+[0m23:39:57.244256 [debug] [MainThread]: On debug: select 1 as id
+[0m23:39:57.244601 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:39:58.291875 [error] [MainThread]: databricks-sql-connector adapter: ThriftBackend.attempt_request: Exception: 
+[0m23:39:58.293777 [error] [MainThread]: Databricks adapter: Connection(session-id=Unknown) - Exception while trying to create connection: Error during request to server: : Credential was not sent or was of an unsupported type for this API.. 
+Error properties: attempt=1/30, bounded-retry-delay=None, elapsed-seconds=0.40996623039245605/900.0, error-message=: Credential was not sent or was of an unsupported type for this API., http-code=401, method=OpenSession, no-retry-reason=non-retryable error, original-exception=, query-id=None, session-id=None
+[0m23:39:58.294529 [debug] [MainThread]: Databricks adapter: Exception while trying to execute query
+select 1 as id
+: Database Error
+  Error during request to server: : Credential was not sent or was of an unsupported type for this API.. 
+[0m23:39:58.295184 [debug] [MainThread]: On debug: No close available on handle
+[0m23:39:58.295645 [info ] [MainThread]:   Connection test: [[31mERROR[0m]
+
+[0m23:39:58.296058 [info ] [MainThread]: [31m1 check failed:[0m
+[0m23:39:58.296499 [info ] [MainThread]: dbt was unable to connect to the specified database.
+The database returned the following error:
+
+  >Database Error
+  Database Error
+    Error during request to server: : Credential was not sent or was of an unsupported type for this API.. 
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m23:39:58.297075 [info ] [MainThread]: Your new dbt project "ubioworo" was created!
+Initialized new project in /workspaces/Dataops-dbt-databricks-github-actions/ubioworo/ubioworo
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m23:39:58.297769 [info ] [MainThread]: [31mYour profile may need adjustments. You can find the logs of `dbt debug` above[0m
+[0m23:39:58.304717 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 772.99713, "process_in_blocks": "274872", "process_kernel_time": 0.820634, "process_mem_max_rss": "337156", "process_out_blocks": "100992", "process_user_time": 8.986297}
+[0m23:39:58.308756 [debug] [MainThread]: Command `dbt init` succeeded at 23:39:58.308583 after 773.00 seconds
+[0m23:39:58.314237 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71894e44efc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7189511246b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71894f66e240>]}
+[0m23:39:58.314949 [debug] [MainThread]: Flushing usage events
+[0m23:39:58.675463 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:51:56.776239 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72020f8aad20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72020f98d8b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72020f9b2540>]}
+
+
+============================== 23:51:56.783471 | 412a77f4-dbc7-47cf-a37f-361e84e5fa06 ==============================
+[0m23:51:56.783471 [info ] [MainThread]: Running with dbt=1.12.7
+[0m23:51:56.784494 [debug] [MainThread]: running dbt with arguments {'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'version_check': 'True', 'invocation_command': 'dbt init', 'partial_parse': 'True', 'log_cache_events': 'False', 'target_path': 'None', 'log_path': 'logs', 'indirect_selection': 'eager', 'empty': 'None', 'printer_width': '80', 'use_experimental_parser': 'False', 'static_parser': 'True', 'profiles_dir': '/home/codespace/.dbt', 'send_anonymous_usage_stats': 'True', 'log_format': 'default', 'write_json': 'True', 'maximum_seed_size_mib': '1', 'quiet': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'debug': 'False', 'introspect': 'True', 'hints_enabled': 'True', 'no_print': 'None', 'use_colors': 'True'}
+[0m23:52:03.817700 [debug] [MainThread]: Starter project path: /workspaces/Dataops-dbt-databricks-github-actions/.venv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m23:52:03.829985 [info ] [MainThread]: Setting up your profile.
+[0m23:52:20.551891 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m23:52:20.552462 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m23:52:20.552869 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m23:53:23.093517 [info ] [MainThread]: Profile ubioworo written to /home/codespace/.dbt/profiles.yml using target's profile_template.yml and your supplied values.
+[0m23:53:23.096092 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m23:53:23.097094 [info ] [MainThread]: dbt version: 1.12.7
+[0m23:53:23.097976 [info ] [MainThread]: python version: 3.12.16
+[0m23:53:23.099022 [info ] [MainThread]: python path: /workspaces/Dataops-dbt-databricks-github-actions/.venv/bin/python
+[0m23:53:23.100076 [info ] [MainThread]: os info: Linux-6.8.0-1070-azure-x86_64-with-glibc2.39
+[0m23:53:23.151896 [info ] [MainThread]: Using profiles dir at /home/codespace/.dbt
+[0m23:53:23.152587 [info ] [MainThread]: Using profiles.yml file at /home/codespace/.dbt/profiles.yml
+[0m23:53:23.153018 [info ] [MainThread]: Using dbt_project.yml file at /workspaces/Dataops-dbt-databricks-github-actions/ubioworo/dbt_project.yml
+[0m23:53:23.153466 [info ] [MainThread]: adapter type: databricks
+[0m23:53:23.153842 [info ] [MainThread]: adapter version: 1.13.1
+[0m23:53:23.264578 [info ] [MainThread]: Configuration:
+[0m23:53:23.265143 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m23:53:23.265585 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m23:53:23.265979 [info ] [MainThread]: Required dependencies:
+[0m23:53:23.266433 [debug] [MainThread]: Executing "git --help"
+[0m23:53:23.268712 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m23:53:23.269141 [debug] [MainThread]: STDERR: "b''"
+[0m23:53:23.269519 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m23:53:23.269952 [info ] [MainThread]: Connection:
+[0m23:53:23.270498 [info ] [MainThread]:   host: dbc-f96a0d3b-b3da.cloud.databricks.com
+[0m23:53:23.270886 [info ] [MainThread]:   http_path: /sql/1.0/warehouses/69db104cdd201cc8
+[0m23:53:23.271507 [info ] [MainThread]:   catalog: dbt_com_dev
+[0m23:53:23.272072 [info ] [MainThread]:   schema: source 
+[0m23:53:23.272831 [info ] [MainThread]: Registered adapter: databricks=1.13.1
+[0m23:53:23.396100 [debug] [MainThread]: Databricks adapter: DatabricksDBTConnection(session-id=None, name=debug) - Creating connection
+[0m23:53:23.397305 [debug] [MainThread]: Acquiring new databricks connection 'debug'
+[0m23:53:23.829979 [info ] [MainThread]: Databricks adapter:   SPOG host (host_type='workspace'): no
+[0m23:53:23.830608 [info ] [MainThread]: Databricks adapter:   workspace_id (from ?o= in http_path): None
+[0m23:53:23.831071 [info ] [MainThread]: Databricks adapter:   databricks-sql-connector version: 4.9.0 (supported)
+[0m23:53:23.831531 [info ] [MainThread]: Databricks adapter:   databricks-sdk version: 0.157.0 (supported)
+[0m23:53:23.831965 [debug] [MainThread]: Using databricks connection "debug"
+[0m23:53:23.832355 [debug] [MainThread]: On debug: select 1 as id
+[0m23:53:23.832765 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:53:25.199652 [debug] [MainThread]: Databricks adapter: Connection(session-id=01f1eabd-bc18-12ac-84ba-8081162609ae) - Created
+[0m23:53:28.828170 [debug] [MainThread]: SQL status: OK in 5.000 seconds
+[0m23:53:28.829417 [debug] [MainThread]: Databricks adapter: Cursor(session-id=01f1eabd-bc18-12ac-84ba-8081162609ae, command-id=01f1eabd-bc73-1957-8ce6-a5883691fd9c) - Closing
+[0m23:53:29.006454 [debug] [MainThread]: On debug: Close
+[0m23:53:29.007167 [debug] [MainThread]: Databricks adapter: Connection(session-id=01f1eabd-bc18-12ac-84ba-8081162609ae) - Closing
+[0m23:53:29.160394 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m23:53:29.161101 [info ] [MainThread]: [32mAll checks passed![0m
+[0m23:53:29.161760 [info ] [MainThread]: Your new dbt project "ubioworo" was created!
+Initialized new project in /workspaces/Dataops-dbt-databricks-github-actions/ubioworo/ubioworo
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m23:53:29.162553 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 92.52124, "process_in_blocks": "63512", "process_kernel_time": 0.36862, "process_mem_max_rss": "257692", "process_out_blocks": "96", "process_user_time": 3.862584}
+[0m23:53:29.163483 [debug] [MainThread]: Command `dbt init` succeeded at 23:53:29.163365 after 92.52 seconds
+[0m23:53:29.164036 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x720211d00fe0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72020f843e90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72020f843aa0>]}
+[0m23:53:29.164560 [debug] [MainThread]: Flushing usage events
+[0m23:53:29.553868 [debug] [MainThread]: An error was encountered while trying to flush usage events
