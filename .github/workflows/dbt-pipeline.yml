@@ -1,4 +1,4 @@
-name: dbt Databricks Production Deployment
+name: dbt Databricks Production Deployment name 
 
 on:
   pull_request:
