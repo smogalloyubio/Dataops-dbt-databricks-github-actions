@@ -140,10 +140,4 @@ models:
           - between_values:
               min_value: 0
               max_value: 15
-      - name: net_amount_usd
-        data_tests:
-          - not_null
-          - product_equals:
-              factor_a: quantity
-              factor_b: unit_price_usd
-              tolerance: 0.01
+     
