@@ -47,6 +47,7 @@ jobs:
                 threads: 2
           EOF
           ls -la profiles.yml
+          dbt deps 
           dbt debug --target dev  --profiles-dir .
           dbt parse --target dev --profiles-dir .
 
