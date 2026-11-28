@@ -34,12 +34,12 @@ jobs:
           DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
         run: |
           cat << 'EOF' > profiles.yml
-          ubioworos:
+          ubioworo:
             target: dev
             outputs:
               prod:
                 type: databricks
-                catalog: dbt_toturial_dev
+                catalog: dbt_com_dev
                 schema: source
                 host: "{{ env_var('DATABRICKS_PROD_HOSTS') }}"
                 http_path: "{{ env_var('DATABRICKS_PROD_HTTP_PATHS') }}"
@@ -47,8 +47,8 @@ jobs:
                 threads: 2
           EOF
           ls -la profiles.yml
-          dbt debug --target prod --profiles-dir .
-          dbt parse --target prod --profiles-dir .
+          dbt debug --target dev  --profiles-dir .
+          dbt parse --target dev --profiles-dir .
 
       - name: Run freshness and dbt build for prod
         env:
@@ -56,5 +56,4 @@ jobs:
           DATABRICKS_PROD_HTTP_PATHS: ${{ secrets.DATABRICKS_PROD_HTTP_PATHS }}
           DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
         run: |
-          dbt source freshness --target prod --profiles-dir . || true
-          dbt build --target prod --profiles-dir .
+          dbt build --target dev --profiles-dir .
