@@ -1,4 +1,4 @@
-name: dbt Production Pipeline
+name: dbt Databricks pipeline  automation 
 
 on:
   push:
