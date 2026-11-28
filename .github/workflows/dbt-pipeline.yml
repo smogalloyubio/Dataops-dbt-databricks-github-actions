@@ -37,7 +37,7 @@ jobs:
           ubioworo:
             target: dev
             outputs:
-              prod:
+              dev:
                 type: databricks
                 catalog: dbt_com_dev
                 schema: source
