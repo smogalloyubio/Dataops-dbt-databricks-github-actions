@@ -1,4 +1,4 @@
-name: dbt Databricks pipeline  automation 
+name: dbt Databricks pipeline automation
 
 on:
   push:
@@ -6,8 +6,13 @@ on:
       - main
   workflow_dispatch:
 
+env:
+  DATABRICKS_PROD_HOSTS: ${{ secrets.DATABRICKS_PROD_HOSTS }}
+  DATABRICKS_PROD_HTTP_PATHS: ${{ secrets.DATABRICKS_PROD_HTTP_PATHS }}
+  DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
+
 jobs:
-  dbt-prod:
+  dbt_setup_and_test:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -22,16 +27,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dbt-databricks
+      - name: Install dbt-databricks and dependencies
         run: |
           python -m pip install --upgrade pip
           pip install dbt-databricks
+          dbt deps
 
-      - name: Create profiles.yml and validate prod target
-        env:
-          DATABRICKS_PROD_HOSTS: ${{ secrets.DATABRICKS_PROD_HOSTS }}
-          DATABRICKS_PROD_HTTP_PATHS: ${{ secrets.DATABRICKS_PROD_HTTP_PATHS}}
-          DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
+      - name: Create profiles.yml
         run: |
           cat << 'EOF' > profiles.yml
           ubioworo:
@@ -47,14 +49,51 @@ jobs:
                 threads: 2
           EOF
           ls -la profiles.yml
-          dbt deps 
-          dbt debug --target dev  --profiles-dir .
-          dbt parse --target dev --profiles-dir .
 
-      - name: Run freshness and dbt build for prod
-        env:
-          DATABRICKS_PROD_HOSTS: ${{ secrets.DATABRICKS_PROD_HOSTS }}
-          DATABRICKS_PROD_HTTP_PATHS: ${{ secrets.DATABRICKS_PROD_HTTP_PATHS }}
-          DATABRICKS_PROD_TOKEN: ${{ secrets.DATABRICKS_PROD_TOKEN }}
+      - name: Debug and test dbt project
         run: |
-          dbt build --target dev --profiles-dir .
+          dbt debug --profiles-dir .
+          dbt test --profiles-dir .
+
+  dbt_build:
+    runs-on: ubuntu-latest
+    needs:
+      - dbt_setup_and_test
+    defaults:
+      run:
+        working-directory: ubioworo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt-databricks and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-databricks
+          dbt deps
+
+      - name: Create profiles.yml
+        run: |
+          cat << 'EOF' > profiles.yml
+          ubioworo:
+            target: dev
+            outputs:
+              dev:
+                type: databricks
+                catalog: dbt_com_dev
+                schema: source
+                host: "{{ env_var('DATABRICKS_PROD_HOSTS') }}"
+                http_path: "{{ env_var('DATABRICKS_PROD_HTTP_PATHS') }}"
+                token: "{{ env_var('DATABRICKS_PROD_TOKEN') }}"
+                threads: 2
+          EOF
+
+      - name: Run dbt build
+        run: |
+          dbt build --profiles-dir .
