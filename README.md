@@ -525,7 +525,3 @@ This project demonstrates practical experience with:
 
 
 ---
-
-**Project:** [Dataops-dbt-databricks-github-actions](https://github.com/smogalloyubio/Dataops-dbt-databricks-github-actions)
-
-*Building reliable data pipelines through Python, Databricks, dbt, and automated CI/CD.*
