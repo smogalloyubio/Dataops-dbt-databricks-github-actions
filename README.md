@@ -491,7 +491,7 @@ Serve the documentation locally:
 ```bash
 dbt docs serve --profiles-dir .
 ```
-
+![gitaction workflow](https://github.com/smogalloyubio/Dataops-dbt-databricks-github-actions/blob/main/projectfile/Screenshot%202026-11-28%20at%2011.16.03.png)
 ## Useful dbt Commands
 
 | Command | Description |
