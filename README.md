@@ -519,24 +519,6 @@ This project demonstrates practical experience with:
 - Environment-based credential management.
 - Automated data model builds and production deployment.
 
-## Future Improvements
-
-Potential extensions to the project include:
-
-- Add automated ingestion of new CSV files.
-- Introduce incremental dbt models for larger datasets.
-- Implement dbt snapshots for tracking historical changes.
-- Add automated dbt documentation publishing.
-- Add workflow caching and dependency version pinning.
-- Introduce pull-request deployment previews.
-- Add monitoring and alerting for failed data pipeline executions.
-
-## Author
-
-**Rukevwe Ubioworo**
-
-- GitHub: [@smogalloyubio](https://github.com/smogalloyubio)
-- LinkedIn: [Rukevwe Ubioworo](https://linkedin.com/in/ubioworoisaiah/)
 
 ---
 
