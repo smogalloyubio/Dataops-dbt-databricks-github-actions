@@ -297,6 +297,7 @@ When changes are pushed to `main`, or the workflow is manually triggered, GitHub
 The production job runs under the GitHub Actions `prod` environment.
 
 ### CI/CD Workflow Diagram
+![gitaction workflow](https://github.com/smogalloyubio/Dataops-dbt-databricks-github-actions/blob/main/projectfile/Screenshot%202026-11-28%20at%2011.16.03.png)
 
 ```mermaid
 flowchart TD
