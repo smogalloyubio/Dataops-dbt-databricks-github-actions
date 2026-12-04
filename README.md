@@ -66,6 +66,8 @@ flowchart TD
 | GitHub Actions | CI/CD automation |
 | uv | Python dependency and environment management |
 
+![dbt dag](https://github.com/smogalloyubio/Dataops-dbt-databricks-github-actions/blob/main/projectfile/Screenshot%202026-12-04%20at%2004.27.05.png)
+
 ## Repository Structure
 
 ```text
