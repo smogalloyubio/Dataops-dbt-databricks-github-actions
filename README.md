@@ -342,6 +342,7 @@ Configure the following secrets in your GitHub repository.
 Navigate to:
 
 **Settings → Secrets and variables → Actions → New repository secret**
+![gitaction workflo](https://github.com/smogalloyubio/Dataops-dbt-databricks-github-actions/blob/main/projectfile/Screenshot%202026-11-28%20at%2011.16.22.png)
 
 ### Development Secrets
 
